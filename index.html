@@ -138,9 +138,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(60px, 10vw, 148px); line-height: 0.84; letter-spacing: -0.05em; text-transform: lowercase">bring the ambition<span style="color: var(--ac2)">.</span></h1>
 <p style="margin: 0; max-width: 240px; font-weight: 500; font-size: 30px; line-height: 1.08">we take it<br>to launch<span style="color: var(--ac2)">.</span></p>
 <nav style="margin-top: auto; display: flex; flex-direction: column; font-weight: 400; font-size: 19px">
+<div style="display: flex; flex-direction: column; align-self: flex-start; margin: 0 0 6px; padding: 4px 18px; border: 1px solid currentColor">
 <a href="#for" style="text-decoration: none; padding: 10px 0">who it is for</a>
 <a href="#services" style="text-decoration: none; padding: 10px 0">frame, shape, lead</a>
 <a href="#work" style="text-decoration: none; padding: 10px 0">selected work</a>
+</div>
 <a href="#contact" style="padding: 10px 0">contact</a>
 </nav>
 </div>
@@ -161,7 +163,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 <div aria-hidden="true" style="height: 300px; background: #c9c4b9; display: flex; align-items: flex-end; justify-content: flex-end; padding: 24px 8%; box-sizing: border-box"><div class="af-dots" style="width: 110px; height: 66px"></div></div>
 <div style="background: #151513; color: #ebe7df; padding: 40px 8% 44px">
 <p style="margin: 0 0 14px; font-size: 16px; color: #bdb8ad">current engagement - in build, 2026</p>
-<p style="margin: 0 0 28px; font-weight: 400; font-size: 25px; line-height: 1.2">AI-powered promotion optimisation platform for Alshaya Group's merchandising teams, with Squared X.</p>
+<p style="margin: 0 0 28px; font-weight: 400; font-size: 25px; line-height: 1.2">Product Design &amp; Project Direction: bespoke AI-powered promotion optimisation platform for Alshaya Group's business, merchandising and marketing teams</p>
 <div aria-hidden="true" class="af-dots" style="width: 110px; height: 66px; margin-left: auto"></div>
 </div>
 </div>
@@ -239,6 +241,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 <label class="fl">your name<input type="text" name="name" required autocomplete="name"></label>
 <label class="fl">your email<input type="email" name="email" required autocomplete="email"></label>
 <label class="fl">what do you want to build?<textarea name="message" rows="4" required></textarea></label>
+<div class="h-captcha" data-captcha="true" data-theme="dark"></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
 <button type="submit" class="fbtn">send →</button>
 <p id="cmsg" role="status" style="margin: 0; font-weight: 400"></p>
@@ -247,7 +250,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 <div id="cfallback"><a href="#contact" id="mail" style="position: relative; display: inline-block; padding: 8px 0; font-weight: 500; font-size: clamp(22px, 3.4vw, 28px); color: var(--ac-ink)">write to us →</a>
 <noscript><p style="position: relative; margin: 12px 0 0">contact [at] mohadvisory [dot] com</p></noscript></div>
 <div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--ac-ink); font-weight: 400; font-size: 17px">
-<span>MOH Advisory LLC · Wyoming, USA</span><span>Europe · the Gulf · Asia</span><a href="https://www.linkedin.com/in/mohamadounimaga/" target="_blank" rel="noopener" style="color: var(--ac-ink); padding: 10px 0">LinkedIn</a>
+<span>MOH Advisory LLC · Wyoming, USA</span><span>USA · Europe · Middle East · Asia</span><a href="https://www.linkedin.com/in/mohamadounimaga/" target="_blank" rel="noopener" style="color: var(--ac-ink); padding: 10px 0">LinkedIn</a>
 </div>
 </section>
 </main>
@@ -354,10 +357,12 @@ var FORM_KEY = '3cbafdc3-8b6e-4e1c-a634-a9fa65f767b3';
     e.preventDefault();
     if (f.botcheck.checked) { return; }
     if (!f.name.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value) || !f.message.value.trim()) { msg.textContent = 'Please fill in your name, a valid email and a message.'; return; }
+    var cap = f.querySelector('[name="h-captcha-response"]'), tok = cap ? cap.value : '';
+    if (!tok) { msg.textContent = 'Please complete the captcha.'; return; }
     var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Sending…';
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: FORM_KEY, subject: 'New enquiry from mohadvisory.com', from_name: 'mohadvisory.com', name: f.name.value, email: f.email.value, message: f.message.value }) })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: FORM_KEY, subject: 'New enquiry from mohadvisory.com', from_name: 'mohadvisory.com', name: f.name.value, email: f.email.value, message: f.message.value, 'h-captcha-response': tok }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (d.success) { f.reset(); msg.textContent = 'Thank you. We reply within two working days.'; } else { msg.textContent = 'Something went wrong. Please try again.'; } })
+      .then(function (d) { if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (x) {} } if (d.success) { f.reset(); msg.textContent = 'Thank you. We reply within two working days.'; } else { msg.textContent = 'Something went wrong. Please try again.'; } })
       .catch(function () { msg.textContent = 'Something went wrong. Please try again.'; })
       .then(function () { btn.disabled = false; });
   });
@@ -413,5 +418,6 @@ var FORM_KEY = '3cbafdc3-8b6e-4e1c-a634-a9fa65f767b3';
 document.getElementById('mail').addEventListener('click', function (e) { e.preventDefault(); var a = ['contact', 'mohadvisory.com']; window.location.href = 'mai' + 'lto:' + a.join(String.fromCharCode(64)); });
 
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
