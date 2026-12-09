@@ -362,7 +362,7 @@ var FORM_KEY = '3cbafdc3-8b6e-4e1c-a634-a9fa65f767b3';
     var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Sending…';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: FORM_KEY, subject: 'New enquiry from mohadvisory.com', from_name: 'mohadvisory.com', name: f.name.value, email: f.email.value, message: f.message.value, 'h-captcha-response': tok }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (x) {} } if (d.success) { f.reset(); msg.textContent = 'Thank you. We reply within two working days.'; } else { msg.textContent = 'Something went wrong. Please try again.'; } })
+      .then(function (d) { if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (x) {} } if (d.success) { f.reset(); msg.textContent = 'Thank you. We will reply as soon as possible.'; } else { msg.textContent = 'Something went wrong. Please try again.'; } })
       .catch(function () { msg.textContent = 'Something went wrong. Please try again.'; })
       .then(function () { btn.disabled = false; });
   });
