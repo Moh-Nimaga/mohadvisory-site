@@ -111,6 +111,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 .t-fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}
 .t-fig b{font-family:Archivo,sans-serif;font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1;color:var(--ac-d)}
 .t-fig span{font-size:15px;color:#dcd7cc}
+@media (min-width:861px){.hero-intro{flex-wrap:nowrap!important;gap:24px!important}}
 .hero-nav{display:flex;flex-direction:column;align-self:center;font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(26px,2.5vw,36px);line-height:1.05;letter-spacing:-.02em}
 .hero-nav a{padding:9px 0;color:#151513;text-decoration:none}
 .hn{position:relative;display:inline-block;padding-bottom:5px}
@@ -150,13 +151,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 <p style="margin: 0; max-width: 240px; font-weight: 500; font-size: 30px; line-height: 1.08">we take it<br>to launch<span style="color: var(--ac2)">.</span></p>
 </div>
 <div style="position: relative; flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding: 40px 8% 48px">
-<div style="max-width: 250px">
+<div class="hero-intro" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; padding: 40px 8% 48px">
+<div style="flex: 0 1 340px; min-width: 0">
 <p style="margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid #151513; font-size: 16px">digital product &amp; experience advisory</p>
-<p style="margin: 0; font-weight: 400; font-size: 21px; line-height: 1.25">products, platforms and brand experiences for international groups</p>
-<p style="margin: 14px 0 0; font-weight: 400; font-size: 21px; color: var(--ac-t)">strategy, experience, feasibility. one head.</p>
+<p style="margin: 0; font-weight: 400; font-size: 21px; line-height: 1.25; text-wrap: balance">products, platforms and brand experiences for international groups</p>
+<p style="margin: 14px 0 0; font-weight: 400; font-size: 21px; color: var(--ac-t)">strategy, experience, feasibility.<br>one head.</p>
 </div>
-<div style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.05; text-align: center">
+<div style="flex: none; font-family: Archivo, sans-serif; font-weight: 600; font-size: 56px; line-height: 1.05; text-align: center">
 <span style="display: block">14+</span>
 <span aria-hidden="true" style="display: block; width: 36px; height: 2px; background: #151513; margin: 12px auto"></span>
 <span style="display: block; font-family: Jost, sans-serif; font-weight: 400; font-size: 18px">years</span>
