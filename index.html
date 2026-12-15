@@ -82,6 +82,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 .af-tile.opening .t-body>:nth-child(2){animation-delay:.64s}
 .af-tile.opening .t-body>:nth-child(3){animation-delay:.76s}
 .af-tile.opening .t-body>:nth-child(4){animation-delay:.88s}
+.af-tile.opening .t-body>:nth-child(5){animation-delay:1s}
 .af-tile.closing .t-out{animation:tOvOut .8s cubic-bezier(.4,0,.2,1) both}
 .af-tile.closing>.t-foot{animation:tRise .6s .15s cubic-bezier(.2,.7,.2,1) both}
 .af-tile.closing .t-pm{animation:tSpin .6s cubic-bezier(.2,.7,.2,1) both}
@@ -110,6 +111,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 .t-fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}
 .t-fig b{font-family:Archivo,sans-serif;font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1;color:var(--ac-d)}
 .t-fig span{font-size:15px;color:#dcd7cc}
+.hero-nav{display:flex;flex-direction:column;align-self:center;font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(26px,2.5vw,36px);line-height:1.05;letter-spacing:-.02em}
+.hero-nav a{padding:9px 0;color:#151513;text-decoration:none}
+.hero-nav a:hover,.hero-nav a:focus-visible{color:var(--ac)}
 @media (max-width:860px){
 .svc-grid{grid-template-columns:1fr}
 .svc-line{display:none}
@@ -137,14 +141,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 </a>
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(60px, 10vw, 148px); line-height: 0.84; letter-spacing: -0.05em; text-transform: lowercase">bring the ambition<span style="color: var(--ac2)">.</span></h1>
 <p style="margin: 0; max-width: 240px; font-weight: 500; font-size: 30px; line-height: 1.08">we take it<br>to launch<span style="color: var(--ac2)">.</span></p>
-<nav style="margin-top: auto; display: flex; flex-direction: column; font-weight: 400; font-size: 19px">
-<div style="display: flex; flex-direction: column; align-self: flex-start; margin: 0 0 6px; padding: 4px 18px; border: 1px solid currentColor">
-<a href="#for" style="text-decoration: none; padding: 10px 0">who it is for</a>
-<a href="#services" style="text-decoration: none; padding: 10px 0">frame, shape, lead</a>
-<a href="#work" style="text-decoration: none; padding: 10px 0">selected work</a>
-</div>
-<a href="#contact" style="padding: 10px 0">contact</a>
-</nav>
 </div>
 <div style="position: relative; flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding: 40px 8% 48px">
@@ -160,7 +156,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset
 </div>
 </div>
 <div>
-<div aria-hidden="true" style="height: 300px; background: #c9c4b9; display: flex; align-items: flex-end; justify-content: flex-end; padding: 24px 8%; box-sizing: border-box"><div class="af-dots" style="width: 110px; height: 66px"></div></div>
+<div style="min-height: 300px; background: #c9c4b9; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 32px 8% 24px; box-sizing: border-box">
+<nav class="hero-nav" aria-label="Sections">
+<a href="#for">who it is for</a>
+<a href="#services">frame, shape, lead</a>
+<a href="#work">selected work</a>
+<a href="#contact">contact</a>
+</nav>
+<div aria-hidden="true" class="af-dots" style="flex: none; width: 110px; height: 66px"></div></div>
 <div style="background: #151513; color: #ebe7df; padding: 40px 8% 44px">
 <p style="margin: 0 0 14px; font-size: 16px; color: #bdb8ad">current engagement - in build, 2026</p>
 <p style="margin: 0 0 28px; font-weight: 400; font-size: 25px; line-height: 1.2">Product Design &amp; Project Direction: bespoke AI-powered promotion optimisation platform for Alshaya Group's business, merchandising and marketing teams</p>
@@ -271,7 +274,7 @@ var all = [
 { name: "Anjac", ar: "4 / 5", sector: "cosmetics · B2B", pil: "Solution Design", year: "2024", role: "Creative Project Director", what: "An EEG-based installation for Anjac's partners and clients, translating brain signals during product testing into real-time generative visuals. With Superbien.", fig: "", figl: "", ch: "demonstrate neuro-cosmetics to business partners", scope: "EEG integration, generative design, scenography, QA", tags: ["experience", "ai"], img: "anjac", c: W },
 { name: "FFGym", ar: "4 / 3", sector: "sport · federation", pil: "Product", year: "2016", role: "Executive Project Director", what: "A redesign of FFGym's public website ahead of Rio 2016, with a new technical platform, dedicated services for clubs and members, and an extranet.", fig: "", figl: "", ch: "unify digital services for clubs and members", scope: "requirements, UX/UI, platform migration, extranet", tags: ["product"], img: "ffgym", c: W },
 { name: "Camper", ar: "4 / 3", sector: "footwear · retail", pil: "Solution Design", year: "2024-25", role: "Project Director & Product Owner", what: "Three bespoke connected objects (LED bars, a transparent screen and a mini bridge) for Camper's 50th anniversary, allowing passers-by and customers to send messages to stores in real time.", fig: "300+", figl: "objects · 43 stores · 8 countries", ch: "connect customers with stores across eight markets", scope: "technical specs, IoT design, QA, global rollout", tags: ["experience", "product"], img: "camper", c: D },
-{ name: "Guerlain VR", ar: "4 / 5", sector: "luxury · beauty", pil: "Solution Design", year: "2023-24", role: "Creative Project Director", what: "A VR experience translating L'Art & La Matière fragrances into virtual worlds through generative AI, 3D production and synchronised scent diffusion. With MNSTR and OLFY.", fig: "", figl: "", ch: "translate fragrance into a multisensory experience", scope: "AI production, 3D design, VR, scent integration", tags: ["ai", "experience"], img: "guerlain-olfactive", c: R },
+{ name: "Guerlain VR", ar: "4 / 5", sector: "luxury · beauty", pil: "Solution Design", year: "2023-24", role: "Creative Project Director", what: "A VR experience translating L'Art & La Matière fragrances into virtual worlds through generative AI, 3D production and synchronised scent diffusion. With MNSTR and OLFY.", fig: "3,000+", figl: "visitors at VivaTech Paris 2024 · sold out in 5 days", res: "deployed in 2025 in Guerlain boutiques worldwide (NYC, Tokyo, London, Shanghai, Paris, Amsterdam, Dubai)", ch: "translate fragrance into a multisensory experience", scope: "AI production, 3D design, VR, scent integration", tags: ["ai", "experience"], img: "guerlain-olfactive", c: R },
 { name: "Cheval Blanc", ar: "1 / 1", sector: "luxury hospitality", pil: "Advisory", year: "2021-22", role: "Project Director & Brand Consultant", what: "Ongoing optimisation of Cheval Blanc's brand and careers websites, combining UX/UI, content, SEO and cross-channel strategy to support conversion and recruitment.", fig: "", figl: "", ch: "improve guest conversion and attract talent", scope: "UX strategy, CRO, SEO, employer branding", tags: ["product"], img: "cheval-blanc", c: G },
 { name: "Printemps", ar: "4 / 3", sector: "department store · retail", pil: "Solution Design", year: "2025", role: "Project Director & Product Owner", what: "An interactive AI photo booth for Printemps' 160th anniversary, depicting passers-by in outfits from different fashion eras through the Boulevard Haussmann windows.", fig: "", figl: "", ch: "turn shop windows into a direct interaction channel", scope: "street UX, AI photo generation, retail installation", tags: ["ai", "experience"], img: "printemps", c: G },
 { name: "Martell", ar: "4 / 3", sector: "spirits", pil: "Advisory", year: "2021-22", role: "Project Director & Brand Consultant", what: "Ongoing SEO, CRO and UX/UI consultancy for Martell's brand and event websites, including content, technical improvements and cross-channel conversion strategy.", fig: "", figl: "", ch: "improve engagement, lead generation and conversion", scope: "UX/UI, SEO, CRO, technical roadmap", tags: ["product"], img: "martell", c: W },
@@ -333,7 +336,7 @@ function draw() {
     var bg = o ? '#151513' : ph ? 'linear-gradient(180deg, rgba(21,21,19,.72) 0%, rgba(21,21,19,.12) 32%, rgba(21,21,19,.12) 40%, rgba(21,21,19,.84) 76%, rgba(21,21,19,.92) 100%), #2b2a26 url(assets/work/' + r.img + '.jpg) center / cover' : r.c.tone;
     var head = '<button type="button" class="af-tile' + (tilesShown ? ' in' : '') + (r.name === justOpened ? ' opening' : r.name === justClosed ? ' closing' : '') + '" data-rv="tile" aria-expanded="' + o + '" data-n="' + nm + '" style="--d: ' + (ci * 0.12) + 's; ' + (o ? 'min-height: ' + Math.max(340, openH) + 'px; gap: 20px' : 'aspect-ratio: ' + r.ar) + '; background: ' + bg + '; color: ' + (o || ph ? '#ebe7df' : r.c.ink) + '">';
     if (!o) { return head + '<span class="t-top"><span>' + esc(r.sector) + '</span><span aria-hidden="true" class="t-pm">+</span></span><span class="t-foot"><span class="t-meta">' + esc(r.pil) + ' · ' + esc(r.year) + '</span><span class="t-name">' + nm + '</span></span>' + (r.name === justClosed ? '<span class="t-ov t-out"></span>' : '') + '</button>'; }
-    return head + '<span class="t-ov"></span><span class="t-top"><span class="t-role">' + esc(r.role) + '</span><span aria-hidden="true" class="t-pm" style="color: #bdb8ad">−</span></span><span class="t-body"><span class="t-lead">' + esc(r.what) + '</span>' + (r.fig ? '<span class="t-fig"><b>' + esc(r.fig) + '</b><span>' + esc(r.figl) + '</span></span>' : '') + '<span class="t-row"><em>challenge -</em> ' + esc(r.ch) + '</span><span class="t-row"><em>scope -</em> ' + esc(r.scope) + '</span></span></button>';
+    return head + '<span class="t-ov"></span><span class="t-top"><span class="t-role">' + esc(r.role) + '</span><span aria-hidden="true" class="t-pm" style="color: #bdb8ad">−</span></span><span class="t-body"><span class="t-lead">' + esc(r.what) + '</span>' + (r.fig ? '<span class="t-fig"><b>' + esc(r.fig) + '</b><span>' + esc(r.figl) + '</span></span>' : '') + '<span class="t-row"><em>challenge -</em> ' + esc(r.ch) + '</span><span class="t-row"><em>scope -</em> ' + esc(r.scope) + '</span>' + (r.res ? '<span class="t-row"><em>result -</em> ' + esc(r.res) + '</span>' : '') + '</span></button>';
   };
   refsEl.innerHTML = cols.map(function (c, ci) { return '<div class="rcol">' + c.map(function (r) { return tile(r, ci); }).join('') + '</div>'; }).join('');
 }
